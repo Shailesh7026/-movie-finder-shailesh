@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useEffect, useMemo, Suspense } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Navbar from '@/components/navbar'
 import MovieCard from '@/components/movie-card'
 import { genres, Movie } from '@/lib/mock-data'
-import { Filter, X, Sparkles, Link as LinkIcon, Loader, AlertCircle } from 'lucide-react'
+import { Filter, X, Sparkles, Link as LinkIcon, Loader, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 
 function DiscoverContent() {
   const router = useRouter()
@@ -27,6 +27,10 @@ function DiscoverContent() {
   const [aiReasoning, setAiReasoning] = useState<string | null>(null)
   const [aiLoading, setAiLoading] = useState(false)
   const [isAiMode, setIsAiMode] = useState(false)
+
+  // Pagination States
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 12
 
   const years = Array.from({ length: 30 }, (_, i) => 2024 - i)
 
@@ -112,7 +116,7 @@ function DiscoverContent() {
     }
   }
 
-  // Standard TMDB Discover Fetch
+  // Standard OMDb Discover Fetch
   const loadDiscoverMovies = async (genresList: string[], yearVal: number | null, sortVal: string) => {
     setLoading(true)
     setError(null)
@@ -162,6 +166,11 @@ function DiscoverContent() {
     }
   }, [selectedGenres, selectedYear, sortBy])
 
+  // Centralized hook to reset page index to 1 whenever movie results list updates
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [movies])
+
   const clearAiMode = () => {
     setAiQuery('')
     setYoutubeUrl('')
@@ -204,6 +213,10 @@ function DiscoverContent() {
     }
     setSortBy(sortVal)
   }
+
+  // Sliced Movies for manual pagination
+  const totalPages = Math.ceil(movies.length / itemsPerPage)
+  const paginatedMovies = movies.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
 
   return (
     <div className="min-h-screen bg-black">
@@ -425,10 +438,37 @@ function DiscoverContent() {
                 <p className="mt-4 text-gray-400">Loading movie results...</p>
               </div>
             ) : movies.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                {movies.map(movie => (
-                  <MovieCard key={movie.id} movie={movie} />
-                ))}
+              <div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {paginatedMovies.map(movie => (
+                    <MovieCard key={movie.id} movie={movie} />
+                  ))}
+                </div>
+
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                  <div className="mt-12 flex items-center justify-center gap-6 border-t border-gray-900 pt-8">
+                    <button
+                      onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
+                      disabled={currentPage === 1}
+                      className="inline-flex items-center gap-2 bg-gray-900 border border-gray-800 text-white disabled:text-gray-600 disabled:bg-gray-950/50 hover:bg-gray-850 transition py-2 px-4 rounded-lg font-semibold text-sm disabled:cursor-not-allowed cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      Previous
+                    </button>
+                    <span className="text-gray-400 text-sm font-medium">
+                      Page <span className="text-white font-bold">{currentPage}</span> of <span className="text-white font-bold">{totalPages}</span>
+                    </span>
+                    <button
+                      onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
+                      disabled={currentPage === totalPages}
+                      className="inline-flex items-center gap-2 bg-gray-900 border border-gray-800 text-white disabled:text-gray-600 disabled:bg-gray-950/50 hover:bg-gray-850 transition py-2 px-4 rounded-lg font-semibold text-sm disabled:cursor-not-allowed cursor-pointer"
+                    >
+                      Next
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="text-center py-12">

@@ -47,33 +47,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-black`}>
-      <body className="font-sans antialiased bg-black flex flex-col min-h-screen">
-        <div className="flex-1">
-          {children}
-        </div>
-        
-        {/* Premium Footer */}
-        <footer className="border-t border-gray-900 bg-black/95 py-8 mt-auto backdrop-blur supports-[backdrop-filter]:bg-black/60">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="text-gray-400 text-sm text-center sm:text-left">
-              <p className="font-semibold text-white uppercase tracking-wider text-xs mb-1">Developer Contact</p>
-              <p className="text-gray-300">Name: <span className="text-white font-medium">prajapati shailesh</span></p>
-              <p className="text-gray-300">Email: <a href="mailto:prajapatishailesh4941@gmail.com" className="text-red-500 hover:text-red-400 transition">prajapatishailesh4941@gmail.com</a></p>
-            </div>
-            <div className="flex items-center gap-4">
-              <a
-                href="https://digitalheroesco.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg text-sm transition shadow-lg shadow-red-600/10 hover:shadow-red-600/30"
-              >
-                Built for Digital Heroes
-              </a>
-            </div>
-          </div>
-        </footer>
-
+      <body className="font-sans antialiased bg-black">
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+      <footer className="border-t border-gray-900 bg-black py-8 text-center mt-12">
+        <p className="text-gray-500 text-sm tracking-wide">
+          Built for Jeevan — Shailesh (prajapatishailesh4941@gmail.com)
+        </p>
+      </footer>
       </body>
     </html>
   )

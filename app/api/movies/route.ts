@@ -114,13 +114,23 @@ export async function GET(req: NextRequest) {
   try {
     // Search Endpoint
     if (type === 'search') {
-      const searchUrl = `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&type=movie&apikey=${apiKey}`
-      const res = await fetch(searchUrl)
-      if (!res.ok) throw new Error(`OMDb API search failed: ${res.status}`)
+      const searchUrl1 = `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&type=movie&apikey=${apiKey}&page=1`
+      const searchUrl2 = `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&type=movie&apikey=${apiKey}&page=2`
       
-      const searchData = await res.json()
-      if (searchData.Response === 'True' && searchData.Search) {
-        const detailPromises = searchData.Search.slice(0, 12).map(async (item: any) => {
+      const [res1, res2] = await Promise.all([fetch(searchUrl1), fetch(searchUrl2)])
+      const data1 = res1.ok ? await res1.json() : { Response: 'False' }
+      const data2 = res2.ok ? await res2.json() : { Response: 'False' }
+
+      let searchResults: any[] = []
+      if (data1.Response === 'True' && data1.Search) {
+        searchResults.push(...data1.Search)
+      }
+      if (data2.Response === 'True' && data2.Search) {
+        searchResults.push(...data2.Search)
+      }
+
+      if (searchResults.length > 0) {
+        const detailPromises = searchResults.slice(0, 24).map(async (item: any) => {
           try {
             const detailRes = await fetch(`https://www.omdbapi.com/?i=${item.imdbID}&apikey=${apiKey}`)
             if (detailRes.ok) {

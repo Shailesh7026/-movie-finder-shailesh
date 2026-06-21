@@ -21,33 +21,29 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-8">
             <Link
               href="/"
-              className={`transition ${
-                isActive('/') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
-              }`}
+              className={`transition ${isActive('/') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
+                }`}
             >
               Home
             </Link>
             <Link
               href="/discover"
-              className={`transition ${
-                isActive('/discover') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
-              }`}
+              className={`transition ${isActive('/discover') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
+                }`}
             >
               Discover
             </Link>
             <Link
               href="/ai-search"
-              className={`transition ${
-                isActive('/ai-search') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
-              }`}
+              className={`transition ${isActive('/ai-search') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
+                }`}
             >
               AI Search
             </Link>
             <Link
               href="/watchlist"
-              className={`transition ${
-                isActive('/watchlist') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
-              }`}
+              className={`transition ${isActive('/watchlist') ? 'text-red-600 font-semibold' : 'text-gray-300 hover:text-white'
+                }`}
             >
               Watchlist
             </Link>
